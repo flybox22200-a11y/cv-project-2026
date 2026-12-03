@@ -1,0 +1,86 @@
+[
+ {
+  "damage_type": "glass shatter",
+  "confidence": 0.8325,
+  "bbox": {
+   "x1": 232,
+   "y1": 125,
+   "x2": 680,
+   "y2": 255
+  },
+  "area_pct": 8.769,
+  "severity": "severe"
+ },
+ {
+  "damage_type": "dent",
+  "confidence": 0.7919,
+  "bbox": {
+   "x1": 279,
+   "y1": 270,
+   "x2": 715,
+   "y2": 417
+  },
+  "area_pct": 9.598,
+  "severity": "severe"
+ },
+ {
+  "damage_type": "scratch",
+  "confidence": 0.7046,
+  "bbox": {
+   "x1": 281,
+   "y1": 269,
+   "x2": 717,
+   "y2": 416
+  },
+  "area_pct": 9.614,
+  "severity": "severe"
+ },
+ {
+  "damage_type": "dent",
+  "confidence": 0.6833,
+  "bbox": {
+   "x1": 243,
+   "y1": 328,
+   "x2": 333,
+   "y2": 436
+  },
+  "area_pct": 1.481,
+  "severity": "minor"
+ },
+ {
+  "damage_type": "dent",
+  "confidence": 0.6328,
+  "bbox": {
+   "x1": 75,
+   "y1": 243,
+   "x2": 159,
+   "y2": 389
+  },
+  "area_pct": 1.829,
+  "severity": "minor"
+ },
+ {
+  "damage_type": "dent",
+  "confidence": 0.477,
+  "bbox": {
+   "x1": 191,
+   "y1": 271,
+   "x2": 333,
+   "y2": 438
+  },
+  "area_pct": 3.542,
+  "severity": "moderate"
+ },
+ {
+  "damage_type": "scratch",
+  "confidence": 0.4445,
+  "bbox": {
+   "x1": 234,
+   "y1": 76,
+   "x2": 554,
+   "y2": 133
+  },
+  "area_pct": 2.744,
+  "severity": "moderate"
+ }
+]

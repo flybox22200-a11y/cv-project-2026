@@ -7,6 +7,7 @@ import resend
 
 resend.api_key = os.environ["RESEND_API_KEY"]
 FROM = os.environ["RESEND_FROM_EMAIL"]  # e.g. "Quotes <quotes@yourdomain.com>"
+PHOTO_CID = "damage-photo"
 
 
 def _fmt(amount: float, currency: str) -> str:
@@ -55,10 +56,17 @@ def send_quote(*, to: str, client_name: str, business: dict, car: str, quote: di
   <div style="padding:20px;border:1px solid #eee;border-top:none;border-radius:0 0 8px 8px">
     <p>Hi {e(client_name)},</p>
     <p>Thanks for sending us photos of your <b>{e(car)}</b>. Here is our assessment:</p>
+    <div style="margin:16px 0;border:1px solid #e3e1da;border-radius:8px;overflow:hidden">
+      <img src="cid:{PHOTO_CID}" alt="Your photo with the detected damage outlined" width="560"
+           style="display:block;width:100%;max-width:560px;height:auto;border:0">
+      <div style="padding:8px 12px;background:#f4f3ef;color:#6f6d67;font-size:12px">
+        Your photo, with each damaged area we found outlined and labelled.
+      </div>
+    </div>
     <h3 style="margin:16px 0 8px">Damage assessment</h3>
     <p style="font-size:14px;line-height:1.5">{summary_html}</p>
     {quote_html}
-    <p>The marked-up photo is attached. Reply to this email to book a repair.</p>
+    <p>Reply to this email to book a repair.</p>
     <p style="color:#666;font-size:12px">{contact}</p>
   </div></div>"""
 
@@ -74,7 +82,13 @@ def send_quote(*, to: str, client_name: str, business: dict, car: str, quote: di
         "to": [to],
         "subject": subject,
         "html": body,
-        "attachments": [{"filename": "damage-assessment.jpg", "content": base64.b64encode(annotated_jpg).decode()}],
+        # Embedded in the body via cid:, and also downloadable as an attachment.
+        "attachments": [{
+            "filename": "damage-assessment.jpg",
+            "content": base64.b64encode(annotated_jpg).decode(),
+            "content_type": "image/jpeg",
+            "content_id": PHOTO_CID,
+        }],
     }
     if business.get("email"):
         params["reply_to"] = business["email"]

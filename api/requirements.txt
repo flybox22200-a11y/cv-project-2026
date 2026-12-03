@@ -5,5 +5,5 @@ opencv-python-headless>=4.10
 pillow>=10.4
 supabase>=2.10
 google-genai>=1.0
-resend>=2.4
+resend>=2.56
 python-dotenv>=1.0

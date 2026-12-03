@@ -6,4 +6,5 @@ RUN pip install torch torchvision --index-url https://download.pytorch.org/whl/c
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
-CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+# "::" listens on IPv6 and IPv4 (Railway private networking can be IPv6-only)
+CMD uvicorn main:app --host :: --port ${PORT:-8000}
